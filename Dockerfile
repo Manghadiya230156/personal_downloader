@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir -r Backend/requirements.txt
 RUN pip install gunicorn
 
 # Build the React frontend
-COPY frontend/ ./frontend/
+frontend/ ./frontend/
 WORKDIR /app/frontend
 RUN npm install
 RUN npm run build
@@ -32,7 +32,7 @@ COPY Backend/ ./Backend/
 # Expose Render's required port
 EXPOSE 8000
 
-# Run migrations and start Gunicorn
+# Run migrations and start Gunicorn cleanly
 CMD python Backend/manage.py migrate && \
     cd Backend && \
-    gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 2git add Dockerfile
+    gunicorn core.wsgi:application --bind 0.0.0.0:8000

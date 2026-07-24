@@ -15,8 +15,8 @@ RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
 WORKDIR /app
 
 # Install Python backend dependencies
-COPY backend/requirements.txt ./backend/
-RUN pip install --no-cache-dir -r backend/requirements.txt
+COPY Backend/requirements.txt ./Backend/
+RUN pip install --no-cache-dir -r Backend/requirements.txt
 RUN pip install gunicorn
 
 # Build the React frontend
@@ -27,12 +27,12 @@ RUN npm run build
 
 # Move back to root and copy the rest of the backend code
 WORKDIR /app
-COPY backend/ ./backend/
+COPY Backend/ ./Backend/
 
-# Expose Render's required port (Render automatically sets PORT, but 7860/8000 works for container mapping)
+# Expose Render's required port
 EXPOSE 8000
 
 # Run migrations and start Gunicorn
-CMD python backend/manage.py migrate && \
-    cd backend && \
+CMD python Backend/manage.py migrate && \
+    cd Backend && \
     gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 2

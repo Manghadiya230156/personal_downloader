@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir -r Backend/requirements.txt
 RUN pip install gunicorn
 
 # Build the React frontend
-frontend/ ./frontend/
+COPY frontend/ ./frontend/
 WORKDIR /app/frontend
 RUN npm install
 RUN npm run build
